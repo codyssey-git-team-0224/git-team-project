@@ -2,24 +2,38 @@
 
 ## 시나리오: git commit --amend (최근 커밋 메시지 수정)
 
+이 기록은 `tools/practice_amend.py`로 실행한 실제 출력입니다. 설명은 AI 도움을 받아 썼습니다.
+
 ### 참여자
 - 이름과 역할: leesw0224 (실습 요청), Claude AI (명령 실행, 기록 작성)
 
 ### 상황
-- 작성 필요
+- 커밋 메시지에 `추가`를 `추기`로 잘못 적었습니다. 연습을 위해 일부러 낸 오타이고, 아직 push하기 전입니다.
 
 ### 실행한 명령과 출력
 
 ```txt
-작성 필요
+$ git commit -m "docs: amend 실습 참여자 추기"
+[feature/lee-docs 4e91d88] docs: amend 실습 참여자 추기
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline -2
+4e91d88 docs: amend 실습 참여자 추기
+3d6c6bb feat: amend 실습 기록에 실제 참여자를 적는 기능 추가
+$ git commit --amend -m "docs: amend 실습 참여자 추가"
+[feature/lee-docs d3419d2] docs: amend 실습 참여자 추가
+ Date: Fri Dec 25 02:40:46 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline -2
+d3419d2 docs: amend 실습 참여자 추가
+3d6c6bb feat: amend 실습 기록에 실제 참여자를 적는 기능 추가
 ```
 
 ### 결과
-- 무엇이 어떻게 해결됐는지: 작성 필요
-- 주의할 점: 작성 필요
+- 무엇이 어떻게 해결됐는지: 메시지가 고쳐졌고 커밋 번호가 `4e91d88`에서 `d3419d2`로 바뀌었습니다. 커밋을 고친 것이 아니라 새 커밋으로 바꿔치기한 것입니다.
+- 주의할 점: 이미 push한 커밋에 쓰면 원격 기록과 어긋나 강제 푸시가 필요해집니다. 그 커밋을 받아 간 팀원의 기록과도 달라지므로 push하기 전에만 씁니다.
 
 ### 이 방법을 고른 이유
-- 작성 필요
+- 방금 한 커밋의 메시지만 틀렸고 push 전이라서, 수정용 커밋을 하나 더 만드는 것보다 기록이 깔끔합니다.
 
 ## 시나리오: git reset --soft HEAD~1 (로컬 커밋 취소, 변경 유지)
 
