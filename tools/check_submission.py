@@ -9,7 +9,6 @@ import os
 import re
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -54,6 +53,7 @@ def check(repo: str, members: list[str], fetch=get) -> list[tuple[bool, str]]:
     merged = dict.fromkeys(members, 0)
     reviewed = {m: set() for m in members}
     applied = dict.fromkeys(members, 0)
+    src = dict.fromkeys(members, 0)
 
     for p in sorted(prs, key=lambda p: p["number"]):
         n, author, body = p["number"], login(p), p["body"] or ""
@@ -69,6 +69,7 @@ def check(repo: str, members: list[str], fetch=get) -> list[tuple[bool, str]]:
         if author in merged:
             merged[author] += 1
             applied[author] += answered
+            src[author] += any(f["filename"].startswith("src/") for f in fetch(f"{base}/pulls/{n}/files"))
         for r in reviews:
             if login(r) in reviewed and login(r) != author:
                 reviewed[login(r)].add(n)
@@ -95,11 +96,10 @@ def check(repo: str, members: list[str], fetch=get) -> list[tuple[bool, str]]:
         out.append((not bad, f"PR #{n} ({author})" + (": " + ", ".join(bad) if bad else "")))
 
     for m in members:
-        src = fetch(f"{base}/commits?path=src&author={urllib.parse.quote(m)}")
         out += [(merged[m] >= 2, f"{m}: 병합된 PR {merged[m]}/2"),
                 (len(reviewed[m]) >= 2, f"{m}: 다른 사람 PR 리뷰 {len(reviewed[m])}/2"),
                 (applied[m] >= 1, f"{m}: 리뷰에 답하거나 고친 PR {applied[m]}/1"),
-                (len(src) >= 1, f"{m}: src 폴더 커밋 {len(src)}/1")]
+                (src[m] >= 1, f"{m}: src 폴더를 바꾼 PR {src[m]}/1")]
     return out
 
 
