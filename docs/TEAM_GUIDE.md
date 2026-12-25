@@ -2,7 +2,22 @@
 
 팀원 모두가 이 문서를 보면서 같은 단계를 함께 진행합니다. **3단계는 반드시 모두 같은 시점에 맞춰야** 충돌 실습이 됩니다.
 
-명령은 Windows PowerShell 기준입니다. 예시의 `kim`은 자기 이름(영어 소문자)으로 바꿉니다.
+명령은 Windows PowerShell 기준입니다. 태블릿이나 브라우저로 한다면 아래 [Codespaces로 할 때](#codespaces로-할-때)를 먼저 봅니다. 예시의 `kim`은 자기 이름(영어 소문자)으로 바꿉니다.
+
+## Codespaces로 할 때
+
+저장소에서 **Code → Codespaces → Create codespace on main**을 누르면 브라우저에서 VS Code가 열립니다. Git과 파이썬이 들어 있고 GitHub 로그인도 되어 있어 2단계는 건너뜁니다.
+`git`과 `python` 명령은 그대로 쓰고, 아래만 바꿉니다.
+
+| 안내서 명령 | Codespaces |
+|---|---|
+| `cd "$HOME\Downloads\..."` | 필요 없음 (이미 저장소 폴더) |
+| `notepad README.md` | `code README.md` |
+| `notepad src\kim_utils.py` | `code src/kim_utils.py` |
+| `Set-Content src\mistake.txt "wrong"` | `echo "wrong" > src/mistake.txt` |
+
+- 붙여넣기는 `Ctrl+Shift+V`나 우클릭을 씁니다. `Ctrl+V`는 앞에 `^[[200~`가 붙을 수 있습니다.
+- 작업이 끝나면 push한 뒤 [github.com/codespaces](https://github.com/codespaces)에서 **Stop codespace**를 누릅니다.
 
 ## 역할 나누기
 
@@ -28,14 +43,14 @@
 ## 1단계: 저장소 만들기 (팀장 A만)
 
 1. GitHub에서 Organization을 만들고(무료), 그 안에 `git-team-project` 저장소를 만듭니다. **Public**으로 하고 README는 추가하지 않습니다. 무료 요금제에서는 비공개 저장소에 브랜치 보호를 적용할 수 없습니다.
-2. 아래의 `조직이름`을 바꿔 올립니다.
+2. 아래 명령으로 올립니다.
 
 ```powershell
 cd "$HOME\Downloads\git-team-project"
 git init -b main
 git add .
 git commit -m "chore: 저장소 기본 구조 추가"
-git remote add origin https://github.com/조직이름/git-team-project.git
+git remote add origin https://github.com/codyssey-git-team-0224/git-team-project.git
 git push -u origin main
 ```
 
@@ -51,7 +66,7 @@ git push -u origin main
 
 ```powershell
 cd "$HOME\Downloads"
-git clone https://github.com/조직이름/git-team-project.git
+git clone https://github.com/codyssey-git-team-0224/git-team-project.git
 cd git-team-project
 ```
 
@@ -228,7 +243,7 @@ git push -u origin feature/kim-submission
 ```powershell
 git switch main
 git pull
-python tools/check_submission.py 조직이름/git-team-project 아이디1 아이디2 아이디3
+python tools/check_submission.py codyssey-git-team-0224/git-team-project 아이디1 아이디2 아이디3
 ```
 
 `[부족]`이 나온 항목을 고칩니다. 이 도구는 개수와 형식만 보므로 리뷰와 기록의 내용은 서로 읽어 봅니다.
