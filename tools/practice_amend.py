@@ -1,6 +1,7 @@
 """amend 실습을 실행하고, 실제 출력을 docs/troubleshooting-log.md에 기록한다.
 
-사용: python tools/practice_amend.py 내_GitHub_아이디
+사용: python tools/practice_amend.py 내_GitHub_아이디 ["실제 참여자와 역할"]
+다른 사람이나 AI가 대신 실행했다면 두 번째 값에 사실대로 적는다.
 자기 feature 브랜치에서 실행한다. 마지막에 push까지 한다.
 """
 import subprocess
@@ -25,7 +26,7 @@ def git(*args: str, show: bool = True) -> str:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     me = sys.argv[1]
     if not git("branch", "--show-current", show=False).startswith("feature/"):
@@ -39,7 +40,7 @@ def main() -> None:
     if "이름과 역할: 작성 필요" not in section:
         raise SystemExit("이미 기록한 실습입니다.")
 
-    who = f"이름과 역할: {me} (명령 실행, 결과 확인)"
+    who = "이름과 역할: " + (sys.argv[2] if len(sys.argv) == 3 else f"{me} (명령 실행, 결과 확인)")
     section = section.replace("이름과 역할: 작성 필요", who)
     LOG.write_text(text[:start] + section + text[end:], encoding="utf-8")
     git("add", "docs/troubleshooting-log.md", show=False)
